@@ -139,6 +139,11 @@ const agents: AgentEntry[] = [
     url: "https://jetbrains.com/junie",
     imageSrc: "/logos/junie.svg",
   },
+  {
+    name: "Mercury CLI",
+    url: "https://github.com/Whq02/MercuryCLI/blob/main/docs/COMPATIBILITY.md",
+    imageSrc: "/logos/mercury.svg",
+  },
 ];
 
 const shuffleAgents = (items: AgentEntry[]) => {
