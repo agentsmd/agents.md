@@ -9,6 +9,7 @@ export default function HowToUseSection() {
         <>
           Create an AGENTS.md file at the root of the repository. Most
           coding agents can even scaffold one for you if you ask nicely.
+          Commit the file to share the same instructions with everyone who clones the repository.
         </>
       ),
     },
