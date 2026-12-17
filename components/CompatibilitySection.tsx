@@ -116,10 +116,28 @@ const agents: AgentEntry[] = [
     imageSrcDark: "/logos/devin-dark.svg",
   },
   {
+    name: "Windsurf",
+    from: "Cognition",
+    url: "https://windsurf.com",
+    imageSrcLight: "/logos/windsurf-light.svg",
+    imageSrcDark: "/logos/windsurf-dark.svg",
+  },
+  {
     name: "Autopilot & Coded Agents",
     from: "UiPath",
     url: "https://uipath.github.io/uipath-python",
     imageSrc: "/logos/uipath.svg",
+  },
+  {
+    name: "Augment Code",
+    url: "https://docs.augmentcode.com/cli/overview",
+    imageSrc: "/logos/augment.svg",
+  },
+  {
+    name: "Junie",
+    from: "JetBrains",
+    url: "https://jetbrains.com/junie",
+    imageSrc: "/logos/junie.svg",
   },
   {
     name: "Copilot CLI",
