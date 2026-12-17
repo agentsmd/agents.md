@@ -139,6 +139,11 @@ const agents: AgentEntry[] = [
     url: "https://jetbrains.com/junie",
     imageSrc: "/logos/junie.svg",
   },
+  {
+    name: "Copilot CLI",
+    url: "https://gh.io/copilot-cli-docs",
+    imageSrc: "/logos/copilot-cli.svg",
+  },
 ];
 
 const shuffleAgents = (items: AgentEntry[]) => {
