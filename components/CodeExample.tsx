@@ -1,5 +1,4 @@
 import React from "react";
-import ClipboardIcon from "./icons/ClipboardIcon";
 import CopyIcon from "./icons/CopyIcon";
 
 interface CodeExampleProps {
@@ -131,15 +130,26 @@ export default function CodeExample({
   centerVertically = false,
 }: CodeExampleProps) {
   const md = code ?? EXAMPLE_AGENTS_MD;
-  const [copied, setCopied] = React.useState(false);
+  const [status, setStatus] = React.useState<"idle" | "copied" | "manual">("idle");
+  const fallback = React.useRef<HTMLTextAreaElement>(null);
+
+  React.useEffect(() => {
+    if (status === "copied") {
+      const timer = window.setTimeout(() => setStatus("idle"), 2000);
+      return () => window.clearTimeout(timer);
+    }
+    if (status === "manual") {
+      fallback.current?.select();
+    }
+  }, [status]);
 
   const copyToClipboard = async () => {
+    setStatus("idle");
     try {
       await navigator.clipboard.writeText(md);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Failed to copy to clipboard:", err);
+      setStatus("copied");
+    } catch {
+      setStatus("manual");
     }
   };
 
@@ -147,13 +157,14 @@ export default function CodeExample({
     <>
       <div className="relative">
         <button
+          type="button"
           onClick={copyToClipboard}
           className={`absolute right-3 p-2 rounded-md bg-transparent text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors z-10 cursor-pointer ${
             centerVertically ? "top-1/2 -translate-y-1/2" : "top-3"
           }`}
           aria-label="Copy to clipboard"
         >
-          {copied ? (
+          {status === "copied" ? (
             <svg
               className="w-4 h-4"
               fill="none"
@@ -171,9 +182,25 @@ export default function CodeExample({
             <CopyIcon className="w-4 h-4" />
           )}
         </button>
+        <div role="status" className={status === "manual" ? "mb-2 pr-12 text-sm" : "sr-only"}>
+          {status === "copied" && "Copied to clipboard"}
+          {status === "manual" && "Clipboard unavailable. Copy the selected text manually."}
+        </div>
+        {status === "manual" && (
+          <textarea
+            ref={fallback}
+            aria-label="Text to copy"
+            className="w-full rounded-lg border p-4 pr-12 font-mono text-xs"
+            rows={Math.min(md.split("\n").length, 12)}
+            readOnly
+            value={md}
+            onFocus={(event) => event.currentTarget.select()}
+          />
+        )}
         <pre
+          hidden={status === "manual"}
           className={`relative rounded-lg bg-white dark:bg-black text-gray-800 dark:text-gray-100 text-xs leading-6 overflow-x-auto p-4 ${
-            centerVertically ? "flex items-center" : ""
+            centerVertically && status !== "manual" ? "flex items-center" : ""
           } ${
             heightClass
               ? heightClass
