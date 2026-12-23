@@ -152,6 +152,7 @@ const shuffleAgents = (items: AgentEntry[]) => {
 
 type LogoItemProps = AgentEntry & {
   variant?: "marquee" | "grid";
+  duplicate?: boolean;
 };
 
 function LogoItem({
@@ -162,6 +163,7 @@ function LogoItem({
   imageSrcLight,
   imageSrcDark,
   variant = "marquee",
+  duplicate = false,
 }: LogoItemProps) {
   const baseClasses =
     variant === "grid"
@@ -174,6 +176,13 @@ function LogoItem({
       target="_blank"
       rel="noopener noreferrer"
       className={baseClasses}
+      aria-hidden={duplicate || undefined}
+      tabIndex={duplicate ? -1 : undefined}
+      onFocus={(event) => {
+        if (variant === "marquee" && event.currentTarget.matches(":focus-visible")) {
+          event.currentTarget.scrollIntoView({ block: "nearest", inline: "center" });
+        }
+      }}
     >
       <div className="flex h-16 w-16 items-center justify-center">
         {imageSrcLight && imageSrcDark ? (
@@ -249,13 +258,17 @@ function LogoMarqueeRow({
   } as React.CSSProperties;
 
   return (
-    <div className="w-full overflow-hidden">
+    <div className="logo-marquee-row w-full overflow-x-clip">
       <div
         className="logo-marquee-track flex items-center gap-8 py-3"
         style={trackStyle}
       >
         {doubledAgents.map((agent, index) => (
-          <LogoItem key={`${agent.name}-${index}`} {...agent} />
+          <LogoItem
+            key={`${agent.name}-${index}`}
+            {...agent}
+            duplicate={index >= agents.length}
+          />
         ))}
       </div>
     </div>
