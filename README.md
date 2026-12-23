@@ -38,9 +38,10 @@ This repository also includes a basic Next.js website hosted at https://agents.m
 that explains the project’s goals in a simple way, and featuring some examples.
 
 ### Running the app locally
-1. Install dependencies:
+
+1. Use the pnpm version pinned in [package.json](./package.json) to install dependencies without changing `pnpm-lock.yaml`.
    ```bash
-   pnpm install
+   pnpm install --frozen-lockfile
    ```
 2. Start the development server:
    ```bash
