@@ -125,8 +125,29 @@ code {
   }
 }
 
+/* Keep keyboard focus on a stationary, scrollable row of unique links. */
+.logo-marquee-row:has(:focus-visible) {
+  overflow-x: auto;
+}
+
+.logo-marquee-track:has(:focus-visible) {
+  animation: none;
+}
+
+.logo-marquee-track:has(:focus-visible) > [aria-hidden] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .logo-marquee-row {
+    overflow-x: auto;
+  }
+
   .logo-marquee-track {
     animation: none;
+  }
+
+  .logo-marquee-track > [aria-hidden] {
+    display: none;
   }
 }
