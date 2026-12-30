@@ -139,6 +139,11 @@ const agents: AgentEntry[] = [
     url: "https://jetbrains.com/junie",
     imageSrc: "/logos/junie.svg",
   },
+  {
+    name: "Automatio",
+    url: "https://automatio.ai/",
+    imageSrc: "/logos/automatio.svg",
+  },
 ];
 
 const shuffleAgents = (items: AgentEntry[]) => {
