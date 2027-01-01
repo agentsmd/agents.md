@@ -139,6 +139,12 @@ const agents: AgentEntry[] = [
     url: "https://jetbrains.com/junie",
     imageSrc: "/logos/junie.svg",
   },
+  {
+    name: "ezCODE",
+    url: "https://ezcodeoss.dev/docs/#rules",
+    imageSrcLight: "/logos/ezcode-light.svg",
+    imageSrcDark: "/logos/ezcode-dark.svg",
+  },
 ];
 
 const shuffleAgents = (items: AgentEntry[]) => {
