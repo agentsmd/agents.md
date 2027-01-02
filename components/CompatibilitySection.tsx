@@ -139,6 +139,12 @@ const agents: AgentEntry[] = [
     url: "https://jetbrains.com/junie",
     imageSrc: "/logos/junie.svg",
   },
+  {
+    name: "Crumb",
+    url: "https://crumb.elixpo.com/docs/configuration#instructions",
+    imageSrcLight: "/logos/crumb-light.svg",
+    imageSrcDark: "/logos/crumb-dark.svg",
+  },
 ];
 
 const shuffleAgents = (items: AgentEntry[]) => {
